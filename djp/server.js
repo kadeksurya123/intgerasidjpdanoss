@@ -4,7 +4,8 @@ const fs = require('fs');
 const path = require('path');
 
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
+const OSS_URL = process.env.OSS_URL || 'http://localhost:3000';
 
 // Middleware
 app.use(cors());
@@ -137,7 +138,7 @@ app.post('/api/admin/validate', async (req, res) => {
     const nib = db[taxpayerIndex].nib;
     if (nib) {
         try {
-            await fetch('http://localhost:3000/api/oss/webhook/status', {
+            await fetch(`${OSS_URL}/api/oss/webhook/status`, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ nib: nib, status: webhookStatus })

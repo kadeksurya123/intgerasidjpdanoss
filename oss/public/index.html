@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSS System - Pendaftaran Usaha</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-content">
+            Sistem Perizinan Berusaha Terintegrasi Secara Elektronik (Simulasi)
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">OSS<span>Indonesia</span></div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Pendaftaran</a>
+                <a href="monitoring.html">Usaha Saya</a>
+                <div id="navbarLogout" class="hidden">
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="glass-panel">
+            <header class="panel-header flex-between" style="align-items: flex-start;">
+                <div>
+                    <h1>Registrasi Usaha Baru</h1>
+                    <p>Sistem Pendaftaran Terintegrasi (DJP)</p>
+                </div>
+                <div class="user-profile hidden" id="userProfile">
+                    <span id="userNameDisplay" style="color: var(--text-muted); font-size: 1.1rem;"></span>
+                </div>
+            </header>
+
+            <form id="registrationForm" class="form-grid">
+                <div class="form-group">
+                    <label for="npwp">NPWP (Nomor Pokok Wajib Pajak)</label>
+                    <input type="text" id="npwp" name="npwp" placeholder="Masukkan 15 digit NPWP" required pattern="[0-9]{15}" maxlength="15">
+                </div>
+
+                <div class="form-group">
+                    <label for="nik">Nomor Induk Kependudukan (NIK)</label>
+                    <input type="text" id="nik" name="nik" placeholder="Masukkan 16 digit NIK" required pattern="[0-9]{16}" maxlength="16">
+                </div>
+                
+                <div class="form-group">
+                    <label for="nama_pemilik">Nama Pemilik Usaha</label>
+                    <input type="text" id="nama_pemilik" name="nama_pemilik" placeholder="Sesuai KTP" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="nama_usaha">Nama Usaha / Bisnis</label>
+                    <input type="text" id="nama_usaha" name="nama_usaha" placeholder="Contoh: Toko Maju Jaya" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenis_usaha">Jenis Usaha / KBLI</label>
+                    <select id="jenis_usaha" name="jenis_usaha" required>
+                        <option value="" disabled selected>Pilih Kategori Usaha</option>
+                        <option value="Perdagangan">Perdagangan</option>
+                        <option value="Jasa">Jasa</option>
+                        <option value="Manufaktur">Manufaktur</option>
+                        <option value="Pertanian">Pertanian</option>
+                        <option value="Teknologi">Teknologi & Informasi</option>
+                        <option value="Kuliner">Kuliner / F&B</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="alamat">Alamat Lengkap Usaha</label>
+                    <textarea id="alamat" name="alamat" placeholder="Nama Jalan, RT/RW, Kelurahan, Kecamatan, Kota" rows="3" required></textarea>
+                </div>
+
+                <div class="form-actions full-width">
+                    <button type="submit" class="btn-primary" id="submitBtn">
+                        <span class="btn-text">Terbitkan NIB</span>
+                        <span class="loader hidden"></span>
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Modal Sukses -->
+        <div id="successModal" class="modal hidden">
+            <div class="modal-content glass-panel">
+                <div class="success-icon">✓</div>
+                <h2>Pendaftaran Berhasil!</h2>
+                <p>NIB Berhasil Terbit dan Sedang Disinkronkan dengan Sistem Pusat.</p>
+                
+                <div class="nib-display">
+                    <span class="nib-label">NIB:</span>
+                    <span class="nib-number" id="resultNib">-</span>
+                </div>
+                
+                <div class="integration-status">
+                    <h3>Status Interoperabilitas:</h3>
+                    <ul id="integrationList">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+                
+                <button class="btn-secondary" onclick="closeModal()">Tutup & Kembali</button>
+            </div>
+        </div>
+
+        <!-- Modal Login -->
+        <div id="loginModal" class="modal hidden" style="z-index: 1000;">
+            <div class="modal-content">
+                <div style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem;">OSS<span style="color: var(--primary);">Indonesia</span></div>
+                <h2>Selamat Datang</h2>
+                <p>Silakan masukkan identitas Anda untuk melanjutkan.</p>
+                <form id="loginForm" class="form-grid" style="text-align: left; margin-top: 20px;">
+                    <div class="form-group full-width">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="loginName">Nama Lengkap</label>
+                        <input type="text" id="loginName" required placeholder="Nama Sesuai KTP">
+                    </div>
+                    <div class="form-actions full-width" style="margin-top: 20px;">
+                        <button type="submit" class="btn-yellow" style="width: 100%;">Masuk</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

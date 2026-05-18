@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DJP Online - Admin Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <div class="login-container">
+        <div class="glass-panel">
+            <div class="logo-area">
+                <div class="logo-circle">
+                    <span class="logo-text">DJP</span>
+                </div>
+                <h2>Portal Admin DJP</h2>
+                <p>Direktorat Jenderal Pajak</p>
+            </div>
+            
+            <form id="adminLoginForm" class="login-form">
+                <div class="input-group">
+                    <label for="username">Username Admin</label>
+                    <input type="text" id="username" placeholder="Masukkan Username" required autocomplete="off">
+                </div>
+                
+                <div class="input-group">
+                    <label for="password">Kata Sandi</label>
+                    <input type="password" id="password" placeholder="Masukkan Kata Sandi" required>
+                </div>
+                
+                <div class="error-message" id="errorMessage"></div>
+                
+                <button type="submit" class="btn-primary login-btn">Masuk sebagai Admin</button>
+            </form>
+            
+            <div class="login-footer">
+                <div class="hint">
+                    <small>Petunjuk Pengujian:</small>
+                    <small>Username: admin</small>
+                    <small>Pass: admin123</small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

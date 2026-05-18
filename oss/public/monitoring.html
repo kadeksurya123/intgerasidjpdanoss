@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OSS System - Monitoring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar-content">
+            Sistem Perizinan Berusaha Terintegrasi Secara Elektronik (Simulasi)
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="nav-content">
+            <div class="logo">OSS<span>Indonesia</span></div>
+            <div class="nav-links">
+                <a href="index.html">Pendaftaran</a>
+                <a href="monitoring.html" class="active">Usaha Saya</a>
+                <div id="navbarLogout" class="hidden">
+                    <button class="btn-logout" onclick="logout()">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="glass-panel full-width-panel">
+            <header class="panel-header flex-between" style="align-items: flex-start;">
+                <div>
+                    <h1>Data Usaha Saya</h1>
+                    <p>Daftar usaha yang telah Anda daftarkan di sistem</p>
+                </div>
+                <div style="display: flex; flex-direction: column; align-items: flex-end; gap: 1rem;">
+                    <div class="user-profile hidden" id="userProfile">
+                        <span id="userNameDisplay" style="color: var(--text-muted); font-size: 1.1rem;"></span>
+                    </div>
+                    <button class="btn-icon" onclick="fetchRegistrations()" title="Refresh Data">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-8.21l5.67-5.67"/></svg>
+                        Refresh
+                    </button>
+                </div>
+            </header>
+
+            <div class="table-container">
+                <table id="monitoringTable">
+                    <thead>
+                        <tr>
+                            <th>NIB</th>
+                            <th>Nama Usaha</th>
+                            <th>Pemilik</th>
+                            <th>NIK</th>
+                            <th>Kategori</th>
+                            <th>Tanggal Terbit</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                        <tr>
+                            <td colspan="7" class="text-center loading-text">Memuat data...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Modal Login -->
+        <div id="loginModal" class="modal hidden" style="z-index: 1000;">
+            <div class="modal-content">
+                <div style="font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem;">OSS<span style="color: var(--primary);">Indonesia</span></div>
+                <h2>Selamat Datang</h2>
+                <p>Silakan masukkan identitas Anda untuk melanjutkan.</p>
+                <form id="loginForm" class="form-grid" style="text-align: left; margin-top: 20px;">
+                    <div class="form-group full-width">
+                        <label for="loginEmail">Email</label>
+                        <input type="email" id="loginEmail" required placeholder="email@contoh.com">
+                    </div>
+                    <div class="form-group full-width">
+                        <label for="loginName">Nama Lengkap</label>
+                        <input type="text" id="loginName" required placeholder="Nama Sesuai KTP">
+                    </div>
+                    <div class="form-actions full-width" style="margin-top: 20px;">
+                        <button type="submit" class="btn-yellow" style="width: 100%;">Masuk</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Auto load and poll on monitoring page
+        document.addEventListener('DOMContentLoaded', () => {
+            fetchRegistrations();
+            // Poll every 5 seconds for Real-time UI updates
+            setInterval(fetchRegistrations, 5000);
+        });
+    </script>
+</body>
+</html>

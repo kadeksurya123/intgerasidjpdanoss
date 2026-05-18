@@ -1,0 +1,39 @@
+[
+    {
+        "npwp": "123456789012345",
+        "name": "PT. MAJU BERSAMA",
+        "nik": "3171234567890001",
+        "kswpStatus": "VALID",
+        "lastTaxReportYear": 2025,
+        "password": "password123",
+        "nib": "2026051044322",
+        "nama_usaha_oss": "toko usaha maju"
+    },
+    {
+        "npwp": "987654321098765",
+        "name": "CV. KARYA ANAK BANGSA",
+        "nik": "3171234567890002",
+        "kswpStatus": "INVALID",
+        "lastTaxReportYear": 2023,
+        "password": "password123"
+    },
+    {
+        "npwp": "123456545787898",
+        "name": "Wajib Pajak Baru (Auto)",
+        "nik": "-",
+        "kswpStatus": "INVALID",
+        "lastTaxReportYear": 2026,
+        "password": "password123",
+        "nib": "2026051081364",
+        "nama_usaha_oss": "parlay"
+    },
+    {
+        "npwp": "432123443211234",
+        "name": "Toko Baju",
+        "nik": "5432234554322345",
+        "kswpStatus": "INVALID",
+        "nib": "2026051090216",
+        "nama_usaha_oss": "Toko Baju",
+        "password": "password123"
+    }
+]

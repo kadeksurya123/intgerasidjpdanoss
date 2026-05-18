@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - DJP Online</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme dashboard-body">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="logo-circle small">DJP</div>
+            <span>DJP Online - Admin Panel</span>
+        </div>
+        <div class="nav-user">
+            <span id="userNameDisplay">Administrator</span>
+            <button id="logoutBtn" class="btn-outline">Keluar</button>
+        </div>
+    </nav>
+
+    <main class="dashboard-container admin-container">
+        <header class="dashboard-header">
+            <h1>Kelola Wajib Pajak</h1>
+            <p>Validasi KSWP Wajib Pajak untuk keperluan sistem eksternal (OSS).</p>
+        </header>
+
+        <div class="dashboard-card glass-panel">
+            <div class="table-header">
+                <h3>Daftar Wajib Pajak</h3>
+                <button id="refreshBtn" class="btn-outline small">Segarkan Data</button>
+            </div>
+            <div class="table-responsive">
+                <table class="djp-table">
+                    <thead>
+                        <tr>
+                            <th>NPWP</th>
+                            <th>NIB (OSS)</th>
+                            <th>Nama Badan / Pemilik</th>
+                            <th>NIK</th>
+                            <th>Status KSWP</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="taxpayersTableBody">
+                        <!-- Data akan diisi via JS -->
+                        <tr><td colspan="5" class="text-center">Memuat data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+    <script>
+        // Redirect to login if not authenticated
+        if (!localStorage.getItem('djp_admin')) {
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
